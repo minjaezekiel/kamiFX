@@ -1,0 +1,23 @@
+# local MCP registration: contains machine-specific absolute paths
+.mcp.json
+
+# compiled MQL5 output
+*.ex5
+
+# backtest artefacts and reports
+backtests/*
+!backtests/.gitkeep
+*.htm
+*.html
+*.compile.log
+
+# bridge runtime files (account state, trade ledgers)
+**/kamifx/state.json
+**/kamifx/trades.csv
+**/kamifx/events.log
+**/kamifx/ack.json
+**/kamifx/command.ini
+**/kamifx/account_fit.*
+
+# OS noise
+.DS_Store

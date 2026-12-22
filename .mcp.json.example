@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "kamifx": {
+      "command": "python3",
+      "args": ["/absolute/path/to/kamiFX/mcp/kamifx_mcp.py"],
+      "env": {
+        "KAMIFX_MT5_ROOT": "/absolute/path/to/MetaTrader 5",
+        "WINEPREFIX": "/absolute/path/to/net.metaquotes.wine.metatrader5",
+        "WINE_BIN": "/Applications/MetaTrader 5.app/Contents/SharedSupport/wine/bin/wine"
+      }
+    }
+  }
+}

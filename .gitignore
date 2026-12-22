@@ -21,3 +21,10 @@ backtests/*
 
 # OS noise
 .DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Private business notes (not for publication)
+docs/private/

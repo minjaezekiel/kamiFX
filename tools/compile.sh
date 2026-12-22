@@ -17,6 +17,7 @@ if [[ $# -gt 0 ]]; then
 else
   targets=(
     'MQL5\Scripts\KamiFX\KamiFX_AccountFitScan.mq5'
+    'MQL5\Scripts\KamiFX\KamiFX_BrokerSpecAudit.mq5'
     'MQL5\Experts\KamiFX\KamiFX_FitScanEA.mq5'
     'MQL5\Experts\KamiFX\KamiFX_Synthetics.mq5'
   )

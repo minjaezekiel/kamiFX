@@ -1,8 +1,12 @@
-# KamiFX Synthetics
+# KamiFX
 
-A risk-first Expert Advisor for Deriv synthetic indices (Volatility, Jump,
-Boom/Crash, Step), with an MCP server so an AI assistant can monitor it, analyse
-its trades, retune it and run backtests.
+**MetaTrader 5 risk tooling and automation** — a broker specification auditor, a
+position-sizing and cost analyser, headless MT5 control on macOS, and an MCP
+server that lets an AI assistant drive all of it.
+
+Ships with a three-engine Expert Advisor for Deriv synthetic indices as a worked
+example. **The example loses money, and its results are published in full.** The
+tooling that proved it does is the part worth having.
 
 Built and tested against **MetaTrader 5 build 6410 on Deriv**, under the Wine
 wrapper on macOS.
@@ -12,14 +16,23 @@ wrapper on macOS.
 ![Python](https://img.shields.io/badge/python-3.9%2B-green)
 ![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
 
-> **This EA does not make money.** Its bundled strategies tested at profit factor
-> 0.81–0.95 — consistently unprofitable — and the results are published in
-> [docs/FINDINGS.md](docs/FINDINGS.md) rather than hidden. What the project
-> offers is the *measurement and risk infrastructure*: broker-truthful position
-> sizing, an affordability/cost analyser, risk gates that refuse rather than
-> over-risk, and headless MetaTrader automation with an MCP server. Use it to
-> find out what your account can trade and why a strategy loses — not to
-> generate income.
+> **Start here if you are evaluating this repo.** The bundled strategies tested
+> at profit factor 0.81–0.95 — consistently unprofitable — and
+> [docs/FINDINGS.md](docs/FINDINGS.md) publishes every number, including the ones
+> that make the work look bad. Reach for this project to find out *what your
+> account can actually trade* and *why a strategy is losing*, not to generate
+> income. Three things here you probably cannot get elsewhere:
+>
+> 1. **A broker specification audit.** Deriv reports `SYMBOL_TRADE_TICK_VALUE`
+>    for Volatility 75 **100× smaller** than a point is really worth. Every EA
+>    that sizes from that field silently over-risks by 100×. Check yours.
+>    → [docs/posts/deriv-tick-value-bug.md](docs/posts/deriv-tick-value-bug.md)
+> 2. **A cost model that predicts your losses.**
+>    `loss ≈ trades × (spread ÷ stop) × risk` matched a measured result to within
+>    2 percentage points. If your EA loses roughly what that predicts, your
+>    entries are not the problem.
+> 3. **MetaTrader under AI or CI control** — 13 MCP tools and headless
+>    compile/backtest/attach on macOS, standard library only.
 
 ---
 
@@ -429,6 +442,7 @@ the terminal themselves. Everything else needs it **open**.
 | [docs/STRATEGY.md](docs/STRATEGY.md) | How each engine decides; every risk gate |
 | [docs/MCP.md](docs/MCP.md) | The control bridge and its tools |
 | [docs/BACKTESTING.md](docs/BACKTESTING.md) | Testing properly, and five ways backtests lie |
+| [docs/posts/deriv-tick-value-bug.md](docs/posts/deriv-tick-value-bug.md) | Write-up: Deriv reports `TICK_VALUE` 100x too small on Volatility 75 |
 
 ---
 
